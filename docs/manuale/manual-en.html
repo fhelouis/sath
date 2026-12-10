@@ -1,0 +1,233 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>FCP SATH 1.0 · Manual</title>
+<style>/*CSS*/</style>
+<body>
+<section class="cover">
+<!--LOGO-->
+<div class="t">Vocal body saturator · AU / VST3 plug-in</div>
+<div class="s">Saturates only the body zone (200-250 Hz, adjustable), in parallel · five curves with 4x oversampling · the same saturation on soft and loud phrases (Ride) · harmonics kept away from presence and esses · loudness-matched A/B · up to 16 channels (7.1.4)</div>
+<span class="v">VERSION 1.0 · USER MANUAL</span>
+<div class="f">© 2026 Feliciano Chiriaco Plugins · felicianochiriaco.it · free and open-source software (GNU AGPL-3.0-only)<br>macOS 11 or later (Apple Silicon and Intel): Audio Unit and VST3 · Windows 10 / 11 and Linux 64-bit: VST3 (Beta)</div>
+</section>
+
+<h2>Contents</h2>
+<ul class="toc">
+<li>1. What SATH is</li><li>2. Installation</li><li>3. First launch: email and support</li><li>4. Quick start</li>
+<li>5. The window</li><li>6. INPUT: Drive and Style</li><li>7. FOCUS: Focus and Width</li><li>8. COLOUR: Harmonics</li>
+<li>9. BLEND: Mix and Low Cut</li><li>10. OUTPUT and Active</li><li>11. SATH CONTROL: Ride, Match, Delta</li><li>12. Meters</li>
+<li>13. SATH SCOPE</li><li>14. Presets and memories A B C D</li><li>15. How SATH works inside</li><li>16. Multichannel</li>
+<li>17. SATH in the DAW</li><li>18. Mouse and keyboard</li><li>19. Recipes</li><li>20. FAQ</li><li>21. Credits and licences</li>
+</ul>
+
+<h2 id="what">1. What SATH is</h2>
+<p>FCP SATH is a <b>vocal body saturator</b>. It saturates only the zone where the body of a voice lives (usually <b>200-250 Hz</b> for a male voice, adjustable from 120 to 600 Hz), blends the result <b>in parallel</b> with the original voice and gives it back at the <b>same loudness</b>. The voice gets fuller, warmer and more present in the mix, without the saturation dirtying the presence and the esses.</p>
+<p>To give a voice character you saturate its body zone, around 200-250 Hz, often with a saturator pushed "like a cannon" in parallel. It is usually done with a send, an EQ and a generic saturator: it works, but the saturator processes the whole voice, the amount changes with the level of each take and the volume goes up. SATH does just that one thing, in one plug-in:</p>
+<ul>
+<li>it saturates <b>only the body band</b> (flat-sum crossover): the rest of the voice never goes through the curve;</li>
+<li><b>five curves</b> (TUBE, TAPE, IRON, CONSOLE, FUZZ) computed at <b>4x</b>, without aliasing;</li>
+<li><b>RIDE</b>: the same saturation on a whisper and on a scream, on a quiet take and on a loud one;</li>
+<li><b>HARMONICS</b>: the added harmonics stay below a frequency you choose, away from the esses;</li>
+<li><b>MATCH</b> for loudness-matched A/B and <b>DELTA</b> to hear only what SATH adds;</li>
+<li><b>16 samples</b> of latency (0.36 ms at 44.1 kHz), 11 presets, four memories A B C D, meters and <b>SATH SCOPE</b>, up to 16 channels.</li>
+</ul>
+<div class="fig"><img src="shots/sath-window-en.jpg"><i>The SATH window: the main rack on top, the SATH SCOPE unit below (it closes with the SCOPE button).</i></div>
+
+<h2 id="install">2. Installation</h2>
+<p>Download SATH from its page on <b>felicianochiriaco.it</b> (after entering your email) or from <b>FCP Factory</b>, which picks the right file for your computer.</p>
+<h3>macOS (11 Big Sur or later)</h3>
+<p>There are two installers: <code>FCP-SATH-1.0.0-AppleSilicon.pkg</code> for M1, M2, M3, M4 Macs and <code>FCP-SATH-1.0.0-Intel.pkg</code> for Intel Macs (Apple menu › About This Mac › Chip or Processor). The installer puts:</p>
+<table><tr><th>What</th><th>Where</th></tr>
+<tr><td>Audio Unit (FCP SATH.component)</td><td>/Library/Audio/Plug-Ins/Components</td></tr>
+<tr><td>VST3 (FCP SATH.vst3)</td><td>/Library/Audio/Plug-Ins/VST3</td></tr>
+<tr><td>FCP Factory</td><td>Applications (if not already there)</td></tr></table>
+<ol>
+<li>Double-click the <code>.pkg</code>. The package is not signed with an Apple certificate: if macOS blocks it, <b>right-click › Open</b> (or System Settings › Privacy &amp; Security › Open Anyway).</li>
+<li>Follow the steps. At the end the installer refreshes the Audio Unit list by itself.</li>
+<li>Open your DAW and rescan the plug-ins if needed. SATH is under <b>FCP Plugins › FCP SATH</b> (Audio Unit: <code>aufx Sath Fcpl</code>).</li>
+</ol>
+<h3>Windows 10 / 11 (Beta)</h3>
+<p>The setup <code>FCP-SATH-1.0.0-Windows-x64-setup.exe</code> installs the VST3 in <code>C:\Program Files\Common Files\VST3</code>, the folder every DAW scans, and puts README, LEGGIMI, licence and the FCP Factory installer in <code>C:\Program Files\FCP SATH</code>. At the end it offers to install FCP Factory too. The setup is not signed: if Windows says "Windows protected your PC", click <b>More info › Run anyway</b>. The plug-in window uses the Windows web component (WebView2), already present on up-to-date Windows 10 and 11. Uninstall from Settings › Apps › FCP SATH.</p>
+<h3>Linux (Beta)</h3>
+<p>The archive <code>FCP-SATH-1.0.0-Linux-x64.tar.gz</code> contains the VST3, <code>install.sh</code>, README, LEGGIMI and FCP Factory (AppImage). Extract it and run <code>./install.sh</code>: it copies the plug-in to <code>~/.vst3</code> without administrator rights (<code>./install.sh --uninstall</code> removes it). On Linux, for now, the plug-in shows the <b>DAW's generic controls</b> (all parameters, automatable) and takes the <b>email</b> from FCP Factory or FCP PRECISION: launch FCP Factory once and enter your email there.</p>
+<div class="note">The Windows and Linux versions are <b>Beta</b>: built from the same code as the Mac version, but not yet tested on those systems in DAWs. If you find a problem, write to Feliciano: every report helps.</div>
+
+<h2 id="first">3. First launch: email and support</h2>
+<p>Like all FCP software, SATH asks for an <b>email</b> the first time. If you already gave it to FCP PRECISION, HOMER or FCP Factory on the same computer, SATH picks it up by itself. Until there is an email, SATH lets the audio through untouched.</p>
+<div class="two"><div class="fig"><img src="shots/sath-email-en.jpg"><i>The email request at first launch.</i></div>
+<div class="fig"><img src="shots/sath-about-en.jpg"><i>About SATH (click the logo): version, licence, email, support status, links to the website and to this manual.</i></div></div>
+<p>The email tells us who uses SATH, recognises who supports it and lets us send you news (you can unsubscribe at any time). Along with the email SATH sends only a random computer code, the version and the operating system: <b>your audio never leaves your computer</b>. Without internet it works anyway and sends the email later.</p>
+<p>SATH is <b>free and complete</b>, with no time limits and no locked features. If you have not donated, the first time you open it in each DAW session a support window asks you to wait <b>8 seconds</b>. With a donation to MID SIDE APS (suggested: <b>€10</b> for SATH, <b>€30</b> for all FCP software) the window no longer appears: in <b>About</b> type the email you donated with and press <b>Check</b>.</p>
+
+<h2 id="quick">4. Quick start</h2>
+<ol>
+<li>Insert SATH on the vocal track, as an insert, <b>after EQ and compressor</b> and before the de-esser.</li>
+<li>Open the preset menu (click the name in the display) and choose <b>GEDEM body</b> for a rap vocal, <b>Sung vocal warmth</b> for a sung vocal, <b>Podcast chest</b> for speech.</li>
+<li>Turn <b>FOCUS</b> until the body zone "lights up": for a male voice usually 200-250 Hz, for a female voice 250-350 Hz.</li>
+<li>Set <b>DRIVE</b>: around 12 dB the saturation starts, from 24 dB it is clearly audible, from 30 dB it is the "cannon". The <b>HOT</b> LED lights up when the band hits the curve hard.</li>
+<li>Dose it with <b>MIX</b>: 20-40 % is the normal working range.</li>
+<li>Leave <b>MATCH</b> on and compare with <b>ACTIVE</b>: you hear the character at the same loudness. With <b>DELTA</b> you hear only what SATH adds.</li>
+</ol>
+<div class="tip">Golden rule: body is heard in the mix, not in solo. Set SATH with the beat playing and look for the point where the voice "stands up" on its own, then back off one step.</div>
+
+<h2 id="window">5. The window</h2>
+<p>The window is a two-unit rack in walnut and copper. Resize it by dragging the corner of the DAW window: the rack always scales as a whole, with nothing cut off.</p>
+<table><tr><th>Area</th><th>What is there</th></tr>
+<tr><td>Top bar</td><td>logo (click: About), preset display with arrows, IN/OUT meters, memories A B C D, ACTIVE LED and toggle</td></tr>
+<tr><td>Knob row</td><td>INPUT (Drive with HOT LED, Style), FOCUS (Focus, Width), COLOUR (Harmonics), BLEND (Mix, Low Cut), OUTPUT (Output with OVL LED)</td></tr>
+<tr><td>Middle row</td><td>needle VU (OUT or HEAT), SATH CONTROL (RIDE and MATCH toggles, DELTA button, body-zone readings), ACTIVITY columns (HEAT, BODY, RIDE, MATCH)</td></tr>
+<tr><td>Footer</td><td>I/O selector (format and channel order), EN / IT language, SCOPE button, version</td></tr>
+<tr><td>SATH SCOPE</td><td>second unit with the STEREO, WAVE, SPECTRO, SONO displays and the IN / OUT / DELTA source</td></tr></table>
+<p>Hovering over a control shows a help line in the footer (in English or Italian, depending on the EN IT button). The control names stay in English; the language is remembered for all instances.</p>
+<div class="fig"><img src="shots/sath-help-en.jpg"><i>The help line in the footer, here on the DRIVE knob.</i></div>
+<div class="fig small"><img src="shots/sath-small-en.jpg"><i>With SCOPE off a single, larger unit remains.</i></div>
+
+<h2 id="input" class="pb">6. INPUT: Drive and Style</h2>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>Drive</td><td class="r">0 … 36 dB (12)</td><td>How hard the body zone hits the curve. Around 12 dB the saturation starts, at 24 dB it is clear, from 30 dB up it is the "cannon". With <b>RIDE</b> on, Drive means the same on soft and loud phrases. The <b>HOT</b> LED lights up when the band reaches the curve hard.</td></tr>
+<tr><td>Style</td><td class="r">TUBE · TAPE · IRON · CONSOLE · FUZZ</td><td>The saturation curve (see below).</td></tr></table>
+<h3>The five curves</h3>
+<table><tr><th>Style</th><th>Character</th><th>When to use it</th></tr>
+<tr><td>TUBE</td><td>asymmetric, even harmonics: warm and full</td><td>the classic for rap and pop vocals; the GEDEM body curve</td></tr>
+<tr><td>TAPE</td><td>soft and round, saturates gradually</td><td>sung vocals, speech, when you want warmth without grit</td></tr>
+<tr><td>IRON</td><td>like a transformer: the low part of the zone saturates first</td><td>thin or distant voices that need thickness</td></tr>
+<tr><td>CONSOLE</td><td>cubic, soft odd harmonics</td><td>doubles, ad-libs, voices that need to cut a bit more</td></tr>
+<tr><td>FUZZ</td><td>hard, almost square</td><td>the "cannon": high Drive, low Mix, in parallel</td></tr></table>
+<p>All curves have a slope of 1 on small signals (they do not change the level when they are not saturating) and a fixed level compensation, so switching curves does not make the volume jump.</p>
+
+<h2 id="focus">7. FOCUS: Focus and Width</h2>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>Focus</td><td class="r">120 … 600 Hz (230)</td><td>Centre of the saturated zone. The body of a male rap voice sits at 200-250 Hz; a female or high sung voice at 250-350 Hz; deep speech at 160-200 Hz.</td></tr>
+<tr><td>Width</td><td class="r">0.5 … 3 octaves (1.2)</td><td>Width of the saturated zone. 1-1.5 octaves is the body proper; 2-3 octaves reach into the mids and add more grit.</td></tr></table>
+<p>The voice is split into three bands by a 4th-order Linkwitz-Riley crossover: below, the body zone, above. The three bands summed give back the identical original voice: <b>only the body band goes through the curve</b>, the rest of the voice stays clean.</p>
+<div class="tip">To find the right Focus: set Drive to 30, Mix to 100 and DELTA on, then turn Focus until the added part sounds like the "chest" of the voice and not like boom or nose. Then bring Drive and Mix back to working values and switch DELTA off.</div>
+
+<h2 id="colour">8. COLOUR: Harmonics</h2>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>Harmonics</td><td class="r">600 Hz … 12 kHz (2.5 kHz)</td><td>The harmonics added by SATH stay below this frequency (24 dB/octave low-pass on the saturated signal). Lower = darker and cleaner; higher = more grit and presence.</td></tr></table>
+<p>This is the main difference from a saturator on the whole voice: with Harmonics at 1.5-2.5 kHz <b>nothing lands on the presence and the esses</b>, so the de-esser after it does not have to work harder. For rougher doubles and ad-libs raise Harmonics up to 4-6 kHz.</p>
+
+<h2 id="blend">9. BLEND: Mix and Low Cut</h2>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>Mix</td><td class="r">0 … 100 % (30)</td><td>How much saturated body is added to the whole voice, in parallel. 30 % is a light body, 100 % doubles the zone. At 0 % the output is identical to the input (only delayed by 16 samples).</td></tr>
+<tr><td>Low Cut</td><td class="r">OFF (20 Hz) … 300 Hz</td><td>12 dB/octave high-pass on the output. 90-130 Hz cleans a rap voice below the body, so the added body does not turn into boom.</td></tr></table>
+<p>The saturated signal also goes through an automatic high-pass below the body zone (at three quarters of the band's low frequency, never below 40 Hz): it removes the intermodulation products that would land in the low end.</p>
+
+<h2 id="output">10. OUTPUT and Active</h2>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>Output</td><td class="r">-18 … +18 dB (0)</td><td>Output level, after Match. The <b>OVL</b> LED lights up if the output goes above 0 dBFS.</td></tr>
+<tr><td>Active</td><td class="r">Off / On</td><td>On and off for A/B comparisons. When off, the output is the input delayed by 16 samples, bit-identical: the latency stays the same, so there is no phase jump in the A/B. It is different from the DAW bypass, which is still available.</td></tr></table>
+
+<h2 id="control" class="pb">11. SATH CONTROL: Ride, Match, Delta</h2>
+<table><tr><th>Control</th><th>Values</th><th>What it does</th></tr>
+<tr><td>RIDE (toggle)</td><td class="r">Off / On (On)</td><td>Brings the body zone to a fixed level (-18 dBFS RMS) before the curve and back after it: <b>the same saturation on whispers and screams</b>, on a quiet take and on a loud one. It rises slowly (250 ms) and falls fast (30 ms), so the first syllable after a pause does not hit too hot; in pauses it never rises more than 12 dB above the level of the phrases, at rest it stays at 0 dB and below -70 dBFS it holds. Measurement: the same added body (+2.32 dB) with the voice at -36 and at -12 dBFS.</td></tr>
+<tr><td>MATCH (toggle)</td><td class="r">Off / On (On)</td><td>Same loudness in and out (K-weighted, slow): the A/B tells you the character, not the volume. The same gain applies to all channels. Switch Match off if you want SATH to really raise the level of the voice.</td></tr>
+<tr><td>DELTA (button)</td><td class="r">Off / On</td><td>You hear <b>only what SATH adds</b>. The button lights up and the VU shows "DELTA · ADDED ONLY", so you do not forget it on. Click again to hear the result.</td></tr></table>
+<p>The four readings next to the toggles show: <b>BODY ZONE</b> (level of the body zone in dBFS), <b>BODY</b> (how much the zone has grown, in dB), <b>RIDE · MATCH</b> (the two automatic gains in dB) and <b>LATENCY</b> (16 samples, with the milliseconds at the session sample rate).</p>
+<div class="note">With <b>MATCH</b> on, SATH does not sound "better because louder": the voice gets fuller at the same loudness. Measured on a rap vocal with the GEDEM body preset: 200-300 Hz zone +0.9 dB, the rest of the voice about 0.7 dB lower, loudness identical (-29.9 LUFS before and after). With MATCH off the body rises by 1.4 dB and above 1 kHz nothing changes by more than 0.2 dB.</div>
+
+<h2 id="meters">12. Meters</h2>
+<table><tr><th>Meter</th><th>What it shows</th></tr>
+<tr><td>IN / OUT</td><td>Input and output peak in dBFS (32 LEDs from -48 to +3, yellow from -9, red from 0, peak held 1.5 s), with the numeric value</td></tr>
+<tr><td>VU · OUT</td><td>Output level with VU needle ballistics</td></tr>
+<tr><td>VU · HEAT</td><td>How hard the body zone reaches the curve: to the right, more saturation</td></tr>
+<tr><td>ACTIVITY · HEAT</td><td>The same as a column (0 … +24 dB above the knee of the curve)</td></tr>
+<tr><td>ACTIVITY · BODY</td><td>How much the body zone has grown (0 … +6 dB)</td></tr>
+<tr><td>ACTIVITY · RIDE and MATCH</td><td>The two automatic gains (0 … 12 dB, absolute value)</td></tr>
+<tr><td>HOT · OVL LEDs</td><td>HOT: the band hits the curve hard · OVL: the output goes above 0 dBFS</td></tr></table>
+
+<h2 id="scope">13. SATH SCOPE</h2>
+<p>The second rack unit shows the sound in four ways (<b>DISPLAY</b> selector) from three points (<b>IN</b>, <b>OUT</b>, <b>Δ DELTA</b> source). It opens and closes with the <b>SCOPE</b> button in the footer.</p>
+<table><tr><th>Display</th><th>What it shows</th></tr>
+<tr><td>STEREO</td><td>M/S goniometer with phosphor persistence, correlation over the last 10 seconds, CORR and BALANCE readings</td></tr>
+<tr><td>WAVE</td><td>Scrolling live waveform, 10 seconds, L and R lanes</td></tr>
+<tr><td>SPECTRO</td><td>Long spectrogram, 60 seconds: shows where the body zone sits over the whole song</td></tr>
+<tr><td>SONO</td><td>Live sonogram, 10 seconds, more detailed</td></tr></table>
+<div class="two"><div class="fig"><img src="shots/sath-stereo-en.jpg"><i>STEREO: goniometer and correlation.</i></div><div class="fig"><img src="shots/sath-wave-en.jpg"><i>WAVE: 10-second waveform.</i></div></div>
+<div class="tip">With the <b>Δ DELTA</b> source and the SPECTRO display you see only what SATH adds: it should sit in the body zone and fall off before Harmonics. If you see energy above 4-5 kHz, lower Harmonics.</div>
+
+<h2 id="presets" class="pb">14. Presets and memories A B C D</h2>
+<p>Click the name in the display to open the preset menu; the ◀ ▶ arrows step through Init, the factory presets and then yours. The <b>Feliciano Chiriaco</b> submenu holds the author's favourites.</p>
+<div class="fig small"><img src="shots/sath-presets-en.jpg"><i>The preset menu.</i></div>
+<table><tr><th>Group</th><th>Presets</th></tr>
+<tr><td>Rap</td><td><b>GEDEM body</b> (TUBE, Drive 15, 230 Hz, 1.2 octaves, Harmonics 1.8 kHz, Mix 35 %, Low Cut 110 Hz: body at 200-250 Hz, clean mids and highs) · <b>Parallel cannon</b> (FUZZ, Drive 30, Mix 22 %: saturator pushed to the limit and blended in parallel, only in the body zone) · Rap vocal warm (warm tube character) · Doubles and ad-libs grit (more grit on doubles and ad-libs, wider zone)</td></tr>
+<tr><td>Vocals</td><td>Thin voice fix (transformer thickness for a thin voice) · Sung vocal warmth (gentle tape warmth on sung vocals) · Podcast chest (chest and presence for speech)</td></tr>
+<tr><td>Character</td><td>Tube body · Console body · Fuzz body (the curves one by one)</td></tr></table>
+<h3>Your presets</h3>
+<p>From the menu: <b>Save as…</b> with a name; to replace one, choose the same name and confirm with a second click on "Replace?"; to delete it, × and then "Delete?". Your presets are in a shared file: you find them in every instance and every project.</p>
+<h3>Memories A B C D</h3>
+<p>Four memories to compare different settings on the same track. Each memory saves itself when you switch to another: set up A, switch to B and try another idea, go back to A to compare. The memories are saved with the DAW project.</p>
+
+<h2 id="inside">15. How SATH works inside</h2>
+<div class="chain"><span>input</span><em>→</em><span>3-band LR4 crossover</span><em>→</em><span class="n">body band</span><em>→</em><span class="n">RIDE</span><em>→</em><span class="f">curve at 4x</span><em>→</em><span class="n">RIDE back</span><em>→</em><span>Harmonics 24 dB/oct</span><em>→</em><span>high-pass</span><em>→</em><span>MIX in parallel</span><em>→</em><span>Low Cut</span><em>→</em><span>MATCH</span><em>→</em><span>Output</span></div>
+<ol>
+<li><b>Crossover</b>: 3-band 4th-order Linkwitz-Riley, flat sum. The low band goes through an allpass that puts it back in phase, so the saturated signal adds to the original with no hole between 500 Hz and 1 kHz.</li>
+<li><b>Curve</b>: only the body band enters the curve, with linear-phase <b>4x</b> oversampling (16 samples of latency) to avoid aliasing.</li>
+<li><b>RIDE</b>: fixed band level before the curve, restored after it (section 11).</li>
+<li><b>Harmonics</b> and high-pass: the harmonics stay below the chosen frequency and above the low end.</li>
+<li><b>MIX</b>: the saturated signal is added to the whole voice, in parallel.</li>
+<li><b>Low Cut</b> and <b>MATCH</b> (K-weighted loudness) on the output.</li>
+</ol>
+<p>Engine tests (13 checks, at every build): Mix 0 flat (0.0000 dB), Active off bit-identical, 3 kHz untouched, harmonics above 3.7 kHz below -67 dB, Ride equal on takes at different levels, Ride at 0 dB in silence, Match within 0.05 dB, 5.1 LFE untouched, 44.1 and 96 kHz.</p>
+
+<h2 id="multi">16. Multichannel</h2>
+<p>SATH takes the format from the track: mono, stereo, quad, 5.0, 5.1, 7.1, 7.1.4 and up to 16 discrete channels, with the same number of input and output channels. RIDE and MATCH use one gain for all channels, so the stereo image and the surround balance do not change; the <b>LFE</b> passes untouched (only delayed).</p>
+<p>With 5.1, 7.1 and 7.1.4 the <b>order</b> of the channels matters. The <b>I/O</b> selector in the footer opens a menu with two columns, the <b>input</b> order and the <b>output</b> order: SMPTE / ITU (L R C LFE Ls Rs: most DAWs), Film / Pro Tools (L C R Ls Rs LFE), DTS (L R Ls Rs C LFE), AAC / MPEG (C L R Ls Rs LFE). If input and output differ, SATH also converts between them.</p>
+<div class="fig small"><img src="shots/sath-io-en.jpg"><i>The channel order selector on a 5.1 track.</i></div>
+
+<h2 id="daw">17. SATH in the DAW</h2>
+<ul>
+<li><b>16 samples of latency</b>, reported to the DAW, which compensates for it.</li>
+<li>All parameters are <b>automatable</b>; with the mouse on a knob, the DAW records the start and end of each gesture.</li>
+<li>The state (parameters, memories, preset, channel order) is saved with the project.</li>
+<li>Parameter order (also in the eight-knob banks of Ableton Push): Active · Drive · Style · Focus · Width · Harmonics · Mix · Low Cut · Ride · Match · Delta · Output.</li>
+</ul>
+<h3>Where to find it</h3>
+<table><tr><th>DAW</th><th>Where</th></tr>
+<tr><td>Logic Pro</td><td>Audio FX › Audio Units › FCP Plugins › FCP SATH (Mono, Stereo, Dual Mono or multichannel)</td></tr>
+<tr><td>Ableton Live</td><td>Plug-ins › Audio Units or VST3 › FCP Plugins › FCP SATH</td></tr>
+<tr><td>REAPER</td><td>VST3: FCP SATH (FCP Plugins) · AU: FCP SATH (FCP Plugins)</td></tr></table>
+<h3>Where to put it in the chain</h3>
+<p>On the lead vocal track: <b>EQ › compressor › SATH › de-esser</b> (for example FCP SISSY) › reverb and delay sends. PRECISION stays on the master. It replaces the send with EQ and generic saturator: you no longer need a parallel saturation track, because the parallel path is inside SATH.</p>
+
+<h2 id="keys">18. Mouse and keyboard</h2>
+<table><tr><th>Gesture</th><th>Effect</th></tr>
+<tr><td>Drag up/down</td><td>turns the knob</td></tr>
+<tr><td>Shift (or ⌘) + drag</td><td>fine adjustment</td></tr>
+<tr><td>Mouse wheel</td><td>small steps; with Shift even finer</td></tr>
+<tr><td>Double-click the knob</td><td>back to the default value</td></tr>
+<tr><td>Click the value</td><td>type the number: accepts "230", "1.8k", "1.8 kHz", "-3 dB", "off"; Enter confirms, Esc cancels</td></tr>
+<tr><td>Click the logo</td><td>About SATH</td></tr></table>
+
+<h2 id="recipes" class="pb">19. Recipes</h2>
+<h3>Rap vocal: body at 200-250 Hz</h3>
+<p>GEDEM body preset. Focus 220-240 Hz, Width 1.2, TUBE, Drive 15, Mix 30-40 %, Harmonics 1.8 kHz, Low Cut 110 Hz, Ride and Match on. Then the de-esser.</p>
+<h3>The parallel "cannon"</h3>
+<p>Parallel cannon preset. FUZZ, Drive 30-36, Mix 15-25 %, Harmonics 3 kHz. The curve is very hard but stays in the body zone and sits low in the mix: character without obvious distortion.</p>
+<h3>Thin or distant voice</h3>
+<p>Thin voice fix preset. IRON, Focus 180-210 Hz, Width 1, Mix 40-50 %, Harmonics 1.5 kHz.</p>
+<h3>Sung vocal</h3>
+<p>Sung vocal warmth preset. TAPE, Drive 8-10, Focus 250-300 Hz, Mix 20-30 %. On long notes Ride keeps the saturation the same from attack to tail.</p>
+<h3>Doubles and ad-libs</h3>
+<p>Doubles and ad-libs grit preset. CONSOLE, Width 2, Harmonics 4-5 kHz, Mix 40 %: the doubles stand apart from the lead without being turned up.</p>
+<h3>Podcast and speech</h3>
+<p>Podcast chest preset. TAPE, Focus 160-200 Hz, Drive 8, Mix 30 %, Low Cut 70 Hz.</p>
+
+<h2 id="faq">20. FAQ</h2>
+<h4>I hear no difference.</h4>
+<p>Check that ACTIVE is on, that there is an email (otherwise SATH lets the audio through) and that Mix is not at 0. With Match on, the difference is character, not volume: try DELTA to hear what it adds, and listen in the mix, not in solo.</p>
+<h4>The voice booms.</h4>
+<p>Focus too low or Width too wide: raise Focus or narrow Width, and raise Low Cut to 100-130 Hz.</p>
+<h4>It gets dirty or nasal.</h4>
+<p>Lower Harmonics (1.5-2 kHz), lower Drive or switch from FUZZ/CONSOLE to TUBE or TAPE; check that Focus is not above 400 Hz.</p>
+<h4>The level moves by itself.</h4>
+<p>That is Match bringing the loudness back to the input's, slowly. Switch it off if you want a fixed gain.</p>
+<h4>The window is empty on Windows.</h4>
+<p>Update Windows (WebView2 component). The audio and the DAW controls work anyway.</p>
+<h4>The DAW does not find SATH.</h4>
+<p>Rescan the plug-ins. On the Mac: Audio Unit in /Library/Audio/Plug-Ins/Components, VST3 in /Library/Audio/Plug-Ins/VST3.</p>
+
+<h2 id="credits">21. Credits and licences</h2>
+<p><b>FCP SATH</b> · concept, development and sound by Feliciano Chiriaco (Feliciano Chiriaco Plugins), with MID SIDE APS. Free and open-source software under the <b>GNU Affero General Public License version 3</b> (AGPL-3.0-only): you may use it for any purpose, including commercial; if you modify and distribute it, the changes must be released under the same licence, keeping the credits.</p>
+<p>Third-party components: Steinberg VST3 SDK (MIT), Microsoft WebView2 SDK on Windows (BSD-3). Reference standard: ITU-R BS.1770 (loudness, K-weighting).</p>
+<p>SATH is an original project and is not affiliated with any other manufacturer. Other trademarks mentioned belong to their respective owners.</p>
+<p class="mu">Contacts and news: felicianochiriaco.it · SATH page: felicianochiriaco.it/en/software-sath.html</p>
+</body></html>
