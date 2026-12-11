@@ -93,7 +93,7 @@ preset, latenza). Non provati: VST3 in Ableton, automazione in Logic, Windows, L
 
 ## Dove sta nella catena
 
-Sulla traccia della voce, dopo EQ e compressore e prima del de-esser (SISSY) e di PRECISION sul master. Prende il
+Sulla traccia della voce, dopo EQ e compressore e prima del de-esser (DESY) e di PRECISION sul master. Prende il
 posto di una mandata di saturazione; NASTRO (colore del nastro su tutta la voce) e HOMER (enhancer sul mix) fanno
 altro e restano.
 

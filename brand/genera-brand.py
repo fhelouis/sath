@@ -1,4 +1,4 @@
-# FCP SATH · brand kit (10/12/2026), nello stile dei plugin FCP (BODY, DHRON, HUMAN, SHAPEZ, PRECISION, HOMER, SISSY):
+# FCP SATH · brand kit (10/12/2026), nello stile dei plugin FCP (BODY, DHRON, HUMAN, SHAPEZ, PRECISION, HOMER, DESY):
 # simbolo disegnato a sinistra, logotipo a tratto continuo arrotondato, riga di famiglia "FELICIANO CHIRIACO PLUGINS".
 # SATH satura il corpo della voce. Simbolo: una valvola (bulbo di vetro, zoccolo con piedini) con dentro un'onda che si
 # squadra in cima e in fondo (la saturazione) e un bagliore ambra. Disegnato qui, niente font.
