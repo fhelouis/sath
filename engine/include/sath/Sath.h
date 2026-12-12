@@ -1,5 +1,5 @@
 // FCP SATH - saturatore per la voce: carattere e corpo nella zona 200-250 Hz, senza sporcare le medio-alte.
-// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt)
+// Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only (vedi LICENSE.txt e NOTICE.txt)
 //
 // Perche': per dare carattere a una voce si satura la zona del corpo (200-250 Hz), spesso con un saturatore
 // spinto a fondo e messo in parallelo; corpo si', distorsione nelle medio-alte no.
