@@ -1,7 +1,7 @@
 #!/bin/bash
 # FCP SATH: installa i plugin nel Mac, li fa validare da macOS (auval) e li prova in REAPER (VST3 e AU) sulla voce
 # di prova con Drive 24 dB; poi confronta i render di REAPER con quello della riga di comando.
-# Va lanciato dal Terminale (fuori dal sandbox di Claude):  bash "SATH/tests/daw/prova-mac.sh"
+# Va lanciato dal Terminale (non da un ambiente isolato):  bash "SATH/tests/daw/prova-mac.sh"
 # Copyright (C) 2026 Feliciano Chiriaco - AGPL-3.0-only
 set -euo pipefail
 cd "$(dirname "$0")/../.."
