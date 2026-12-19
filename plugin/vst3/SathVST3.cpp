@@ -378,5 +378,5 @@ private:
 
 BEGIN_FACTORY_DEF("FCP Plugins", "https://felicianochiriaco.it", "")
 DEF_CLASS2(INLINE_UID_FROM_FUID(kSathUid), PClassInfo::kManyInstances, kVstAudioEffectClass, "FCP SATH",
-           0, "Fx|Distortion", "1.0.1", kVstVersionString, SathVst::create)
+           0, "Fx|Distortion", "1.0.2", kVstVersionString, SathVst::create)
 END_FACTORY

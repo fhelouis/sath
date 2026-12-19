@@ -10,7 +10,7 @@ AU_BUNDLE := $(PLUG_OUT)/FCP SATH.component
 VST_BUNDLE:= $(PLUG_OUT)/FCP SATH.vst3
 PLUG_CXX  := $(CXX) $(ARCHS) $(MINOS) -O2 -std=c++17 -fvisibility=hidden -Iengine/include
 PLUG_FW   := -framework AudioToolbox -framework AudioUnit -framework CoreAudio -framework CoreFoundation -framework Cocoa -framework WebKit
-UI_FILES  := ui/index.html ui/style.css ui/app.js ui/about.js ui/scope.js ui/presets-data.js ui/logo-engraved.svg ui/logo.svg ui/symbol.svg
+UI_FILES  := ui/index.html ui/style.css ui/guide.js ui/app.js ui/about.js ui/scope.js ui/presets-data.js ui/logo-engraved.svg ui/logo.svg ui/symbol.svg
 CORE_SRC  := plugin/core/SathCore.cpp plugin/core/Account.cpp
 CORE_HDR  := plugin/core/SathCore.h plugin/core/Account.h plugin/ui/WebEditor.h $(ENGINE_HDR)
 

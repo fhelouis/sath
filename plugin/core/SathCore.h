@@ -18,7 +18,7 @@
 
 namespace sath {
 
-constexpr const char* kSathVersion = "1.0.1";
+constexpr const char* kSathVersion = "1.0.2";
 
 class SathCore {
 public:
